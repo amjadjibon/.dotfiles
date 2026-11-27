@@ -60,35 +60,29 @@ jobs:
             --extra-vars headless=true \
             -e ansible_python_interpreter=/usr/bin/python3
 
-  fedora:
-    name: Fedora (Docker)
-    runs-on: ubuntu-latest
-    container:
-      image: fedora:41
-    env:
-      DOTFILES_DIR: ${{ github.workspace }}
-      SKIP_CLONE: "true"
+  windows:
+    name: Windows (GitHub runner)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
     steps:
-      - name: Install base dependencies
-        run: |
-          dnf install -y python3 python3-pip git curl sudo ca-certificates
-          dnf clean all
-
       - uses: actions/checkout@v7
-        with:
-          submodules: recursive
 
-      - name: Install Ansible
-        run: pip3 install ansible
-
-      - name: Install Galaxy requirements
-        run: ansible-galaxy collection install -r ansible/requirements.yml
-
-      - name: Run playbook
+      - name: Ensure winget
         run: |
-          ansible-playbook -i ansible/inventory.ini ansible/setup.yml \
-            --extra-vars headless=true \
-            -e ansible_python_interpreter=/usr/bin/python3
+          if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+            Install-PSResource -Name Microsoft.WinGet.Client -Repository PSGallery -TrustRepository -Quiet
+            Repair-WinGetPackageManager -AllUsers -Latest
+          }
+          winget --version
+
+      - name: Run setup
+        run: ./windows/setup.ps1 -Headless
+
+      - name: Verify
+        run: ./windows/verify.ps1
 
   macos:
     name: macOS (GitHub runner)
