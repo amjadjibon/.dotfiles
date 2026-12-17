@@ -72,6 +72,27 @@
     state: link
     force: true
 
+- name: Ensure ~/.config/fish directory exists
+  file:
+    path: "{{ home_dir }}/.config/fish"
+    state: directory
+    mode: "0755"
+
+# Only config.fish: conf.d/ and completions/ stay local for tool-installed snippets
+- name: Symlink fish config.fish
+  file:
+    src: "{{ dotfiles_dir }}/fish/config.fish"
+    dest: "{{ home_dir }}/.config/fish/config.fish"
+    state: link
+    force: true
+
+- name: Symlink starship.toml
+  file:
+    src: "{{ dotfiles_dir }}/starship/starship.toml"
+    dest: "{{ home_dir }}/.config/starship.toml"
+    state: link
+    force: true
+
 - name: Ensure ~/.config/ghostty directory exists
   file:
     path: "{{ home_dir }}/.config/ghostty"

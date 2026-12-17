@@ -1,0 +1,40 @@
+---
+# fish + starship. zsh stays the login shell; zsh/.zshrc hands Rex panes to fish.
+
+# ── fish ──────────────────────────────────────────────────────────────────────
+- name: Install fish + starship (macOS)
+  community.general.homebrew:
+    name: [fish, starship]
+    state: present
+  environment:
+    PATH: "/opt/homebrew/bin:{{ ansible_facts['env']['PATH'] }}"
+  when: ansible_facts['os_family'] == 'Darwin'
+
+- name: Install fish (Debian/Ubuntu)
+  apt:
+    name: fish
+    state: present
+  become: true
+  when: ansible_facts['os_family'] == 'Debian'
+
+- name: Install fish (Fedora/RHEL)
+  dnf:
+    name: fish
+    state: present
+  become: true
+  when: ansible_facts['os_family'] == 'RedHat'
+
+- name: Install fish + starship (Arch)
+  community.general.pacman:
+    name: [fish, starship]
+    state: present
+  become: true
+  when: ansible_facts['os_family'] == 'Archlinux'
+
+# ── starship (Debian/Fedora: not in default repos, use the upstream installer) ─
+- name: Install starship (Debian/Ubuntu, Fedora/RHEL)
+  shell: curl -fsSL https://starship.rs/install.sh | sh -s -- --yes --bin-dir /usr/local/bin
+  args:
+    creates: /usr/local/bin/starship
+  become: true
+  when: ansible_facts['os_family'] in ['Debian', 'RedHat']

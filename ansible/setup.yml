@@ -44,6 +44,10 @@
       import_tasks: tasks/zsh.yml
       tags: zsh
 
+    - name: Fish + Starship
+      import_tasks: tasks/fish.yml
+      tags: fish
+
     - name: Tmux + TPM
       import_tasks: tasks/tmux.yml
       tags: tmux

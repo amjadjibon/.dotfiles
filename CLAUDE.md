@@ -9,6 +9,8 @@ This is a personal dotfiles repository managed manually (no stow or install scri
 | File | Symlink/copy destination |
 |------|--------------------------|
 | `zsh/.zshrc` | `~/.zshrc` |
+| `fish/config.fish` | `~/.config/fish/config.fish` |
+| `starship/starship.toml` | `~/.config/starship.toml` |
 | `tmux/tmux.conf` | `~/.config/tmux/tmux.conf` |
 | `jj/config.toml` | `~/.config/jj/config.toml` |
 | `git/.gitignore` | `~/.gitignore` |
@@ -49,6 +51,7 @@ Cross-platform playbook supporting macOS, Ubuntu/Debian, Fedora/RHEL, Arch Linux
 |-----|-----------------|
 | `packages` | Homebrew (macOS) or apt/dnf/pacman core tools |
 | `zsh` | zsh, Oh My Zsh, Powerlevel10k, autosuggestions |
+| `fish` | fish + starship (Rex panes hand off from zsh to fish; zsh stays the login shell) |
 | `tmux` | tmux + TPM |
 | `fonts` | MesloLGS NF (Powerlevel10k's patched font, required by NvChad + Powerlevel10k) |
 | `neovim` | Neovim (GitHub release on Ubuntu) + NvChad |
@@ -56,7 +59,7 @@ Cross-platform playbook supporting macOS, Ubuntu/Debian, Fedora/RHEL, Arch Linux
 | `python` | Miniforge (conda) |
 | `rust` | rustup + clippy, rustfmt, rust-analyzer |
 | `node` | NVM + Node LTS |
-| `dotfiles` | Symlinks `zsh/.zshrc`, `tmux/tmux.conf`, and `jj/config.toml` |
+| `dotfiles` | Symlinks `zsh/.zshrc`, `tmux/tmux.conf`, `jj/config.toml`, `fish/config.fish`, and `starship/starship.toml` |
 | `jj` | Jujutsu VCS (brew on macOS, GitHub release on Linux, `jujutsu` on Arch) |
 | `kubernetes` | kubectl + helm + k9s |
 | `devtools` | direnv, gh, mkcert, age, sops |

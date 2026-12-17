@@ -1,0 +1,59 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Two-line prompt: context on the first line, input on the second.
+format = """
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$golang\
+$rust\
+$python\
+$nodejs\
+$kubernetes\
+$cmd_duration\
+$line_break\
+$character"""
+
+add_newline = true
+
+[directory]
+style = "bold blue"
+truncation_length = 4
+truncate_to_repo = true
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+style = "bold purple"
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = "bold yellow"
+
+[golang]
+format = "[$symbol($version)]($style) "
+
+[rust]
+format = "[$symbol($version)]($style) "
+
+[python]
+format = '[$symbol$pyenv_prefix($version)( \($virtualenv\))]($style) '
+
+[nodejs]
+format = "[$symbol($version)]($style) "
+detect_files = ["package.json", ".nvmrc"]
+
+[kubernetes]
+disabled = false
+format = '[$symbol$context( \($namespace\))]($style) '
+detect_files = ["kustomization.yaml", "Chart.yaml", "skaffold.yaml"]
+
+[cmd_duration]
+min_time = 2000
+format = "[took $duration]($style) "
+style = "yellow"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"

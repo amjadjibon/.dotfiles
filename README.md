@@ -36,8 +36,9 @@ Needs **Developer Mode** (Settings → System → For developers) so configs can
 | Tag | What it installs |
 |-----|-----------------|
 | `packages` | Core system packages (curl, git, build-essential, etc.) |
-| `dotfiles` | Symlinks: `.zshrc`, `tmux.conf`, `.gitconfig`, `.gitignore`, `ssh/config`, `jj/config.toml` |
+| `dotfiles` | Symlinks: `.zshrc`, `tmux.conf`, `.gitconfig`, `.gitignore`, `ssh/config`, `jj/config.toml`, `fish/config.fish`, `starship.toml` |
 | `zsh` | zsh + Oh My Zsh + Powerlevel10k + autosuggestions + syntax highlighting |
+| `fish` | fish + starship (Rex panes hand off from zsh to fish; zsh stays the login shell) |
 | `tmux` | tmux + TPM + plugins (sensible, vim-tmux-navigator, catppuccin) |
 | `fonts` | MesloLGS NF (required by Powerlevel10k and NvChad) |
 | `neovim` | Neovim + NvChad |
@@ -72,6 +73,8 @@ Enabled with `--extras` or `-e install_extras=true`:
 | File | Destination |
 |------|-------------|
 | `zsh/.zshrc` | `~/.zshrc` |
+| `fish/config.fish` | `~/.config/fish/config.fish` |
+| `starship/starship.toml` | `~/.config/starship.toml` |
 | `tmux/tmux.conf` | `~/.tmux.conf` |
 | `git/.gitconfig` | `~/.gitconfig` |
 | `git/.gitignore` | `~/.gitignore` |
