@@ -39,6 +39,7 @@ Needs **Developer Mode** (Settings → System → For developers) so configs can
 | `dotfiles` | Symlinks: `.zshrc`, `tmux.conf`, `.gitconfig`, `.gitignore`, `ssh/config`, `jj/config.toml`, `fish/config.fish`, `starship.toml` |
 | `zsh` | zsh + Oh My Zsh + Powerlevel10k + autosuggestions + syntax highlighting |
 | `fish` | fish + starship (Rex panes hand off from zsh to fish; zsh stays the login shell) |
+| `rex` | Rex terminal (macOS, Homebrew cask `rex-app`; skipped if Rex.app already exists) |
 | `tmux` | tmux + TPM + plugins (sensible, vim-tmux-navigator, catppuccin) |
 | `fonts` | MesloLGS NF (required by Powerlevel10k and NvChad) |
 | `neovim` | Neovim + NvChad |

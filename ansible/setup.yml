@@ -56,6 +56,10 @@
       import_tasks: tasks/ghostty.yml
       tags: ghostty
 
+    - name: Rex (macOS)
+      import_tasks: tasks/rex.yml
+      tags: rex
+
     - name: Nerd Fonts
       import_tasks: tasks/fonts.yml
       tags: fonts
