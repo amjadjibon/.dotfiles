@@ -36,7 +36,7 @@ Needs **Developer Mode** (Settings → System → For developers) so configs can
 | Tag | What it installs |
 |-----|-----------------|
 | `packages` | Core system packages (curl, git, build-essential, etc.) |
-| `dotfiles` | Symlinks: `.zshrc`, `tmux.conf`, `.gitconfig`, `.gitignore`, `ssh/config`, `jj/config.toml`, `fish/config.fish`, `starship.toml` |
+| `dotfiles` | Symlinks: `.zshrc`, `tmux.conf`, `.gitconfig`, `.gitignore`, `ssh/config`, `jj/config.toml`, `fish/config.fish`, `starship.toml`, `rex/init.lua` |
 | `zsh` | zsh + Oh My Zsh + Powerlevel10k + autosuggestions + syntax highlighting |
 | `fish` | fish + starship (Rex panes hand off from zsh to fish; zsh stays the login shell) |
 | `rex` | Rex terminal (macOS, Homebrew cask `rex-app`; skipped if Rex.app already exists) |
@@ -76,6 +76,7 @@ Enabled with `--extras` or `-e install_extras=true`:
 | `zsh/.zshrc` | `~/.zshrc` |
 | `fish/config.fish` | `~/.config/fish/config.fish` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
+| `rex/init.lua` | `~/.config/rex/init.lua` |
 | `tmux/tmux.conf` | `~/.tmux.conf` |
 | `git/.gitconfig` | `~/.gitconfig` |
 | `git/.gitignore` | `~/.gitignore` |

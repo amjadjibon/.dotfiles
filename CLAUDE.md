@@ -11,6 +11,7 @@ This is a personal dotfiles repository managed manually (no stow or install scri
 | `zsh/.zshrc` | `~/.zshrc` |
 | `fish/config.fish` | `~/.config/fish/config.fish` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
+| `rex/init.lua` | `~/.config/rex/init.lua` |
 | `tmux/tmux.conf` | `~/.config/tmux/tmux.conf` |
 | `jj/config.toml` | `~/.config/jj/config.toml` |
 | `git/.gitignore` | `~/.gitignore` |
@@ -60,7 +61,7 @@ Cross-platform playbook supporting macOS, Ubuntu/Debian, Fedora/RHEL, Arch Linux
 | `python` | Miniforge (conda) |
 | `rust` | rustup + clippy, rustfmt, rust-analyzer |
 | `node` | NVM + Node LTS |
-| `dotfiles` | Symlinks `zsh/.zshrc`, `tmux/tmux.conf`, `jj/config.toml`, `fish/config.fish`, and `starship/starship.toml` |
+| `dotfiles` | Symlinks `zsh/.zshrc`, `tmux/tmux.conf`, `jj/config.toml`, `fish/config.fish`, `starship/starship.toml`, and `rex/init.lua` |
 | `jj` | Jujutsu VCS (brew on macOS, GitHub release on Linux, `jujutsu` on Arch) |
 | `kubernetes` | kubectl + helm + k9s |
 | `devtools` | direnv, gh, mkcert, age, sops |

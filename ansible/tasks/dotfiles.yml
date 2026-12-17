@@ -93,6 +93,20 @@
     state: link
     force: true
 
+- name: Ensure ~/.config/rex directory exists
+  file:
+    path: "{{ home_dir }}/.config/rex"
+    state: directory
+    mode: "0755"
+
+# Only init.lua: termbook.lua is written there by `termbook rex install`
+- name: Symlink Rex init.lua
+  file:
+    src: "{{ dotfiles_dir }}/rex/init.lua"
+    dest: "{{ home_dir }}/.config/rex/init.lua"
+    state: link
+    force: true
+
 - name: Ensure ~/.config/ghostty directory exists
   file:
     path: "{{ home_dir }}/.config/ghostty"
