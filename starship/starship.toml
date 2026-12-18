@@ -1,59 +1,89 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Two-line prompt: context on the first line, input on the second.
+# Mirrors the Powerlevel10k "pure" style used in zsh (~/.p10k.zsh):
+#   [user@host] dir branch* ⇣⇡ duration ............... time
+#   [venv] ❯
+# Transient prompt is enabled in fish/config.fish (enable_transience).
 format = """
+$username\
+$hostname\
 $directory\
 $git_branch\
 $git_state\
 $git_status\
-$golang\
-$rust\
-$python\
-$nodejs\
-$kubernetes\
 $cmd_duration\
+$fill\
+$time\
 $line_break\
+$python\
 $character"""
 
 add_newline = true
 
+# user@host only over SSH or as root, in grey
+[username]
+format = "[$user]($style)"
+style_user = "242"
+style_root = "white"
+
+[hostname]
+format = "[@$hostname]($style) "
+style = "242"
+
 [directory]
-style = "bold blue"
-truncation_length = 4
-truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "blue"
+truncation_length = 8
+truncate_to_repo = false
 
 [git_branch]
-format = "[$symbol$branch]($style) "
-style = "bold purple"
+format = "[$branch]($style)"
+style = "242"
 
+[git_state]
+format = ' \([$state( $progress_current/$progress_total)]($style)\)'
+style = "242"
+
+# branch* for any local change, cyan ⇣/⇡ for behind/ahead (no counts).
+# The change symbols are zero-width spaces: they only make the * group show.
 [git_status]
-format = '([$all_status$ahead_behind]($style) )'
-style = "bold yellow"
-
-[golang]
-format = "[$symbol($version)]($style) "
-
-[rust]
-format = "[$symbol($version)]($style) "
-
-[python]
-format = '[$symbol$pyenv_prefix($version)( \($virtualenv\))]($style) '
-
-[nodejs]
-format = "[$symbol($version)]($style) "
-detect_files = ["package.json", ".nvmrc"]
-
-[kubernetes]
-disabled = false
-format = '[$symbol$context( \($namespace\))]($style) '
-detect_files = ["kustomization.yaml", "Chart.yaml", "skaffold.yaml"]
+format = "([*](242)$modified$staged$untracked$renamed$deleted$conflicted)( [$ahead_behind]($style)) "
+style = "cyan"
+modified = "​"
+staged = "​"
+untracked = "​"
+renamed = "​"
+deleted = "​"
+conflicted = "​"
+stashed = ""
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇣⇡"
+up_to_date = ""
 
 [cmd_duration]
-min_time = 2000
-format = "[took $duration]($style) "
+min_time = 5_000
+format = "[$duration]($style) "
 style = "yellow"
 
+[fill]
+symbol = " "
+
+[time]
+disabled = false
+time_format = "%I:%M:%S %p"
+format = "[$time]($style)"
+style = "242"
+
+# Virtualenv name only, on the input line before ❯
+[python]
+format = "[$virtualenv]($style) "
+style = "242"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
 [character]
-success_symbol = "[❯](bold green)"
-error_symbol = "[❯](bold red)"
-vimcmd_symbol = "[❮](bold green)"
+success_symbol = "[❯](purple)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](purple)"

@@ -1,5 +1,6 @@
 ---
-# fish + starship. zsh stays the login shell; zsh/.zshrc hands Rex panes to fish.
+# fish + starship + Fisher. zsh stays the login shell; zsh/.zshrc hands Rex
+# panes to fish.
 
 # ── fish ──────────────────────────────────────────────────────────────────────
 - name: Install fish + starship (macOS)
@@ -38,3 +39,15 @@
     creates: /usr/local/bin/starship
   become: true
   when: ansible_facts['os_family'] in ['Debian', 'RedHat']
+
+# ── Fisher: installs the plugins listed in fish/fish_plugins ──────────────────
+# Needs the fish_plugins symlink from the dotfiles tag. Runs once; after editing
+# fish_plugins, run `fisher update` in fish.
+- name: Install Fisher and plugins
+  shell: >-
+    fish -c 'curl -fsSL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish
+    | source && fisher update'
+  args:
+    creates: "{{ home_dir }}/.config/fish/functions/fisher.fish"
+  environment:
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_facts['env']['PATH'] }}"

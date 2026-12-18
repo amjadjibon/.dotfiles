@@ -10,6 +10,7 @@ This is a personal dotfiles repository managed manually (no stow or install scri
 |------|--------------------------|
 | `zsh/.zshrc` | `~/.zshrc` |
 | `fish/config.fish` | `~/.config/fish/config.fish` |
+| `fish/fish_plugins` | `~/.config/fish/fish_plugins` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
 | `rex/init.lua` | `~/.config/rex/init.lua` |
 | `tmux/tmux.conf` | `~/.config/tmux/tmux.conf` |
@@ -52,7 +53,7 @@ Cross-platform playbook supporting macOS, Ubuntu/Debian, Fedora/RHEL, Arch Linux
 |-----|-----------------|
 | `packages` | Homebrew (macOS) or apt/dnf/pacman core tools |
 | `zsh` | zsh, Oh My Zsh, Powerlevel10k, autosuggestions |
-| `fish` | fish + starship (Rex panes hand off from zsh to fish; zsh stays the login shell) |
+| `fish` | fish + starship + Fisher (plugins from `fish/fish_plugins`; Rex panes hand off from zsh to fish; zsh stays the login shell) |
 | `rex` | Rex terminal (macOS, Homebrew cask `rex-app`; skipped if Rex.app already exists) |
 | `tmux` | tmux + TPM |
 | `fonts` | MesloLGS NF (Powerlevel10k's patched font, required by NvChad + Powerlevel10k) |
@@ -61,7 +62,7 @@ Cross-platform playbook supporting macOS, Ubuntu/Debian, Fedora/RHEL, Arch Linux
 | `python` | Miniforge (conda) |
 | `rust` | rustup + clippy, rustfmt, rust-analyzer |
 | `node` | NVM + Node LTS |
-| `dotfiles` | Symlinks `zsh/.zshrc`, `tmux/tmux.conf`, `jj/config.toml`, `fish/config.fish`, `starship/starship.toml`, and `rex/init.lua` |
+| `dotfiles` | Symlinks `zsh/.zshrc`, `tmux/tmux.conf`, `jj/config.toml`, `fish/config.fish`, `fish/fish_plugins`, `starship/starship.toml`, and `rex/init.lua` |
 | `jj` | Jujutsu VCS (brew on macOS, GitHub release on Linux, `jujutsu` on Arch) |
 | `kubernetes` | kubectl + helm + k9s |
 | `devtools` | direnv, gh, mkcert, age, sops |

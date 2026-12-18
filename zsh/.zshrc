@@ -1,13 +1,14 @@
-# Rex: interactive panes switch to fish at the end of this file, so fish
-# inherits everything exported here. Skips `zsh -c`/`-i -c` commands and
-# nested shells; set REX_ZSH=1 to keep zsh.
+# Rex: interactive panes switch to fish right away, before oh-my-zsh, nvm and
+# compinit load (they cost 2-3s and fish doesn't use them; fish/config.fish sets
+# its own PATH). Skips `zsh -c`/`-i -c` commands and nested shells; set
+# REX_ZSH=1 to keep zsh.
 [[ -n $REX_BLOCK && -o interactive && -z $ZSH_EXECUTION_STRING && $SHLVL -le 1 && -z $REX_ZSH ]] \
-	&& (( $+commands[fish] )) && _rex_fish=1
+	&& (( $+commands[fish] )) && exec fish -l
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
-if [[ -z $_rex_fish && -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
@@ -266,6 +267,3 @@ export PATH="$WASMTIME_HOME/bin:$PATH"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# Rex: switch to fish (decided at the top of this file). Keep this last.
-[[ -n $_rex_fish ]] && exec fish -l

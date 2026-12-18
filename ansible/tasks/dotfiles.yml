@@ -78,11 +78,19 @@
     state: directory
     mode: "0755"
 
-# Only config.fish: conf.d/ and completions/ stay local for tool-installed snippets
+# config.fish + fish_plugins only: functions/, conf.d/ and completions/ stay
+# local for Fisher plugins and tool-installed snippets
 - name: Symlink fish config.fish
   file:
     src: "{{ dotfiles_dir }}/fish/config.fish"
     dest: "{{ home_dir }}/.config/fish/config.fish"
+    state: link
+    force: true
+
+- name: Symlink fish_plugins (Fisher plugin list)
+  file:
+    src: "{{ dotfiles_dir }}/fish/fish_plugins"
+    dest: "{{ home_dir }}/.config/fish/fish_plugins"
     state: link
     force: true
 
