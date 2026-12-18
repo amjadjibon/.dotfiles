@@ -53,7 +53,7 @@ Cross-platform playbook supporting macOS, Ubuntu/Debian, Fedora/RHEL, Arch Linux
 |-----|-----------------|
 | `packages` | Homebrew (macOS) or apt/dnf/pacman core tools |
 | `zsh` | zsh, Oh My Zsh, Powerlevel10k, autosuggestions |
-| `fish` | fish + starship + Fisher (plugins from `fish/fish_plugins`; Rex panes hand off from zsh to fish; zsh stays the login shell) |
+| `fish` | fish + starship + Fisher (plugins from `fish/fish_plugins`; sets fish as the login shell; zsh is a fallback and hands Rex panes to fish) |
 | `rex` | Rex terminal (macOS, Homebrew cask `rex-app`; skipped if Rex.app already exists) |
 | `tmux` | tmux + TPM |
 | `fonts` | MesloLGS NF (Powerlevel10k's patched font, required by NvChad + Powerlevel10k) |

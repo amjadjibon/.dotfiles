@@ -1,6 +1,6 @@
 ---
-# fish + starship + Fisher. zsh stays the login shell; zsh/.zshrc hands Rex
-# panes to fish.
+# fish + starship + Fisher. fish is the login shell; zsh stays installed as a
+# fallback (REX_ZSH=1 keeps zsh in Rex panes).
 
 # ── fish ──────────────────────────────────────────────────────────────────────
 - name: Install fish + starship (macOS)
@@ -51,3 +51,26 @@
     creates: "{{ home_dir }}/.config/fish/functions/fisher.fish"
   environment:
     PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_facts['env']['PATH'] }}"
+
+# ── Login shell ───────────────────────────────────────────────────────────────
+- name: Find fish
+  command: command -v fish
+  register: fish_path
+  changed_when: false
+  environment:
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_facts['env']['PATH'] }}"
+
+# macOS and Linux only accept login shells listed in /etc/shells
+- name: Allow fish as a login shell
+  lineinfile:
+    path: /etc/shells
+    line: "{{ fish_path.stdout }}"
+  become: true
+  when: not (headless | default(false))
+
+- name: Set fish as default shell
+  user:
+    name: "{{ ansible_facts['env']['USER'] }}"
+    shell: "{{ fish_path.stdout }}"
+  become: true
+  when: not (headless | default(false))
