@@ -77,6 +77,10 @@ type -q xh; and alias curl xh
 type -q btm; and alias top btm
 type -q doggo; and alias dig doggo
 
+# Default editor (yazi and others open files with $EDITOR)
+set -gx EDITOR nvim
+set -gx VISUAL nvim
+
 # vim -> lvim if present, otherwise nvim
 if type -q lvim
     alias vim lvim
