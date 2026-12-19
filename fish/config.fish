@@ -11,6 +11,9 @@ set -gx XDG_CACHE_HOME $HOME/.cache
 set -gx XDG_DATA_HOME $HOME/.local/share
 set -gx XDG_STATE_HOME $HOME/.local/state
 
+# Colima: keep using existing ~/.colima (silences XDG_CONFIG_HOME warning)
+set -gx COLIMA_HOME $HOME/.colima
+
 # PATH (fish_add_path skips missing dirs and duplicates)
 set -gx GOPATH $HOME/go
 set -gx WASMTIME_HOME $HOME/.wasmtime
